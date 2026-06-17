@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KuwaRef — You Are The Referee of Truth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker" id="site-ticker">
+  <div class="ticker-label"><span class="live-dot"></span>LIVE</div>
+  <div class="ticker-track">
+    <div class="ticker-inner">
+      <span>Claim on fuel prices &nbsp;<em class="em-d">DEBUNKED</em></span><span>·</span>
+      <span>SGR Phase 2B claim &nbsp;<em class="em-r">UNDER REVIEW</em></span><span>·</span>
+      <span>UHC coverage figures &nbsp;<em class="em-v">VERIFIED</em></span><span>·</span>
+      <span>28,950 youths engaged across 5 universities</span><span>·</span>
+      <span>Road expansion 2023–24 &nbsp;<em class="em-v">VERIFIED by KeNHA</em></span><span>·</span>
+      <span>Claim on fuel prices &nbsp;<em class="em-d">DEBUNKED</em></span><span>·</span>
+      <span>SGR Phase 2B claim &nbsp;<em class="em-r">UNDER REVIEW</em></span><span>·</span>
+      <span>UHC coverage figures &nbsp;<em class="em-v">VERIFIED</em></span><span>·</span>
+      <span>28,950 youths engaged across 5 universities</span><span>·</span>
+      <span>Road expansion 2023–24 &nbsp;<em class="em-v">VERIFIED by KeNHA</em></span><span>·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="main-nav">
+  <div class="logo" onclick="navTo('home')">
+  <div class="logo-orb"><img src="./images/kuwareflogo.png" alt="KuwaRef logo"></div>
+    <div>
+      <div class="logo-mark">KUWA<span>REF</span></div>
+      <div class="logo-sub">DATA DETERMINICS · KENYA</div>
+    </div>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a id="nl-home"        onclick="navTo('home')">Home</a></li>
+    <li><a id="nl-claims"      onclick="navTo('claims')">Claims</a></li>
+    <li><a id="nl-pillars"     onclick="navTo('pillars')">Pillars</a></li>
+    <li><a id="nl-about"       onclick="navTo('about')">About</a></li>
+    <li><a id="nl-methodology" onclick="navTo('methodology')">Methodology</a></li>
+    <li><a id="nl-media"       onclick="navTo('media')">Media</a></li>
+    <li><a id="nl-contact"     onclick="navTo('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+    <button class="btn-ghost" onclick="openAuth('login')">Login</button>
+    <button class="btn-primary" onclick="openAuth('register')">Register Free</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="navTo('home');closeMobile()">Home</a>
+  <a onclick="navTo('claims');closeMobile()">Claims</a>
+  <a onclick="navTo('pillars');closeMobile()">Pillars</a>
+  <a onclick="navTo('about');closeMobile()">About</a>
+  <a onclick="navTo('methodology');closeMobile()">Methodology</a>
+  <a onclick="navTo('media');closeMobile()">Media</a>
+  <a onclick="navTo('contact');closeMobile()">Contact</a>
+  <div class="mobile-menu-actions">
+    <button class="btn-ghost" onclick="openAuth('login');closeMobile()" style="flex:1">Login</button>
+    <button class="btn-primary" onclick="openAuth('register');closeMobile()" style="flex:1">Register</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGES
+══════════════════════════════════ -->
+
+<!-- ── PAGE: HOME ── -->
+<div class="page active" id="page-home">
+  <!-- Hero Slider -->
+  <div style="position:relative">
+    <div class="kw-hero">
+      <div class="kw-ctr" id="kwCtr"><b>01</b> / 04</div>
+      <button class="kw-arr prev" id="kwPrev"><svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="kw-arr nxt"  id="kwNext"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6"  stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+      <div class="kw-slide on" data-dur="8000">
+        <div class="kw-bg" style="background:linear-gradient(135deg,#071225 0%,#0d2240 50%,#081a30 100%)"></div>
+        <div class="kw-ov1"></div><div class="kw-ov2"></div><div class="kw-ov3"></div>
+        <div class="kw-content">
+          <div class="kw-ey">Civic Intelligence Network</div>
+          <div class="kw-rl"></div>
+          <h1 class="kw-h">Truth, <em>Verified</em>.</h1>
+          <p class="kw-p">Real-time fact-checking for every Kenyan voter. You hold the whistle.</p>
+          <div class="kw-bt">
+            <button class="hero-cta" onclick="openAuth('register')">Become a Referee</button>
+            <button class="hero-cta-ghost" onclick="navTo('claims')">Explore Claims</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kw-slide" data-dur="7000">
+        <div class="kw-bg" style="background:linear-gradient(135deg,#050e1c 0%,#091828 50%,#0d2040 100%)"></div>
+        <div class="kw-ov1"></div><div class="kw-ov2"></div><div class="kw-ov3"></div>
+        <div class="kw-content">
+          <div class="kw-ey">Fact-Check Engine</div>
+          <div class="kw-rl"></div>
+          <h1 class="kw-h">Claims Meet <em>Evidence</em>.</h1>
+          <p class="kw-p">Every political statement cross-checked against primary government data.</p>
+          <div class="kw-bt">
+            <button class="hero-cta" onclick="openAuth('register')">Become a Referee</button>
+            <button class="hero-cta-ghost" onclick="navTo('claims')">Explore Claims</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kw-slide" data-dur="8000">
+        <div class="kw-bg" style="background:linear-gradient(135deg,#04090f 0%,#071a10 50%,#041408 100%)"></div>
+        <div class="kw-ov1"></div><div class="kw-ov2"></div><div class="kw-ov3"></div>
+        <div class="kw-content">
+          <div class="kw-ey">Youth Powered</div>
+          <div class="kw-rl"></div>
+          <h1 class="kw-h">28,950 <em>Referees</em> Strong.</h1>
+          <p class="kw-p">Trained across five Kenyan universities — and the movement keeps growing.</p>
+          <div class="kw-bt">
+            <button class="hero-cta" onclick="openAuth('register')">Become a Referee</button>
+            <button class="hero-cta-ghost" onclick="navTo('claims')">Explore Claims</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kw-slide" data-dur="7000">
+        <div class="kw-bg" style="background:linear-gradient(135deg,#030810 0%,#081530 50%,#0c1d3c 100%)"></div>
+        <div class="kw-ov1"></div><div class="kw-ov2"></div><div class="kw-ov3"></div>
+        <div class="kw-content">
+          <div class="kw-ey">Open Data</div>
+          <div class="kw-rl"></div>
+          <h1 class="kw-h">From KNBS To <em>You</em>.</h1>
+          <p class="kw-p">Verified figures. Cited sources. No spin. Built for the informed Kenyan citizen.</p>
+          <div class="kw-bt">
+            <button class="hero-cta" onclick="openAuth('register')">Become a Referee</button>
+            <button class="hero-cta-ghost" onclick="navTo('claims')">Explore Claims</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kw-dots" id="kwDots">
+        <button class="kw-dot on"></button>
+        <button class="kw-dot"></button>
+        <button class="kw-dot"></button>
+        <button class="kw-dot"></button>
+      </div>
+      <div class="kw-prog run" id="kwProg"></div>
+    </div>
+  </div>
+
+  <!-- Scoreboard -->
+  <div class="scoreboard">
+    <div class="sb-cell"><div class="sb-num" id="sb-total">0</div><div class="sb-label">Total Claims</div></div>
+    <div class="sb-cell"><div class="sb-num v" id="sb-v">0</div><div class="sb-label">Verified True</div></div>
+    <div class="sb-cell"><div class="sb-num d" id="sb-d">0</div><div class="sb-label">Debunked</div></div>
+    <div class="sb-cell"><div class="sb-num r" id="sb-r">0</div><div class="sb-label">Under Review</div></div>
+    <div class="sb-cell"><div class="sb-num">28,950+</div><div class="sb-label">Youths Reached</div></div>
+  </div>
+  <div class="flag-stripe"></div>
+
+  <!-- Testimonials strip on home -->
+  <div style="background:var(--bg2);padding:64px 0">
+    <div class="sec" style="padding-top:0;padding-bottom:0">
+      <div class="sec-label">// Voices of the Referee Nation</div>
+      <h2 class="sec-title" style="margin-bottom:28px">What Kenyans Are <em>Saying</em></h2>
+      <div class="testi-grid">
+        <div class="testi-card"><div class="testi-quote">"</div><p class="testi-text">KuwaRef changed how I approach political claims. Now I verify before I share.</p><div class="testi-name">Aisha M.</div><div class="testi-uni">University of Nairobi</div></div>
+        <div class="testi-card"><div class="testi-quote">"</div><p class="testi-text">As a young voter, this platform gave me the confidence to make an informed choice in 2022.</p><div class="testi-name">Brian O.</div><div class="testi-uni">Kenyatta University</div></div>
+        <div class="testi-card"><div class="testi-quote">"</div><p class="testi-text">Data Determinics showed us that accountability starts with knowledge. KuwaRef is that knowledge.</p><div class="testi-name">Fatuma A.</div><div class="testi-uni">Moi University</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flag-stripe"></div>
+  <div class="cta-strip">
+    <h2 class="cta-title">Join The <em>Referee Nation</em></h2>
+    <p class="cta-sub">Register free. Start voting on claims today. Help Kenya separate facts from myths.</p>
+    <div class="cta-btns">
+      <button class="cta-main" onclick="openAuth('register')">Register as a Referee</button>
+      <button class="cta-ghost" onclick="navTo('claims')">Explore Claims</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-main">
+      <div class="f-brand footer-col">
+        <div class="f-name">KUWA<span>REF</span>.com</div>
+        <div class="f-tagline">"Truth has no side."</div>
+        <p>A campaign by Data Determinics — Kenya's youth-centric data and civic engagement organisation.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4>
+        <a onclick="navTo('claims')">All Claims</a>
+        <a onclick="navTo('claims')">Verified Facts</a>
+        <a onclick="navTo('claims')">Debunked Myths</a>
+        <a onclick="navTo('claims')">Under Review</a>
+      </div>
+      <div class="footer-col"><h4>Organisation</h4>
+        <a onclick="navTo('methodology')">Our Methodology</a>
+        <a onclick="navTo('pillars')">Our Pillars</a>
+        <a onclick="navTo('about')">Data Sources</a>
+        <a onclick="navTo('about')">Data Determinics</a>
+      </div>
+      <div class="footer-col"><h4>Account</h4>
+        <a onclick="openAuth('register')">Register Free</a>
+        <a onclick="openAuth('login')">Login</a>
+        <a onclick="showToast('Admin access is restricted to editors.','info')">Admin Panel</a>
+        <a onclick="navTo('contact')">Contact Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="ke-flag"><span style="background:#006600"></span><span style="background:#111"></span><span style="background:#CE1126"></span></div>
+        <span>Mkenya Daima — Built for the informed Kenyan citizen</span>
+      </div>
+      <span>kuwaref.com © 2026 — Data Determinics. All verdicts are evidence-based.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ── PAGE: CLAIMS ── -->
+<div class="page" id="page-claims">
+  <div class="sec">
+    <div class="sec-label">// Fact Database</div>
+    <h2 class="sec-title">Latest <em>Claims</em></h2>
+    <p class="sec-desc">Browse verified, debunked, and ongoing fact-checks — all backed by primary data sources.</p>
+    <div class="pills">
+      <div class="pill active" data-filter="all">All Claims</div>
+      <div class="pill" data-filter="Economic">Economic &amp; Financial</div>
+      <div class="pill" data-filter="Infrastructure">Infrastructure</div>
+      <div class="pill" data-filter="Health">Health</div>
+      <div class="pill" data-filter="Education">Education</div>
+      <div class="pill" data-filter="Security">Security</div>
+    </div>
+    <div class="claims-grid" id="public-claims-grid">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="login-gate" id="claims-login-gate">
+      <p>🗳️ Want to cast your verdict on these claims? Register or log in to vote.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="cta-main" onclick="openAuth('register')">Register Free</button>
+        <button class="cta-ghost" onclick="openAuth('login')">Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: PILLARS ── -->
+<div class="page" id="page-pillars">
+  <div class="sec">
+    <div class="sec-label">// Organisation Structure</div>
+    <h2 class="sec-title">Our Three <em>Pillars</em></h2>
+    <p class="sec-desc">Data Determinics operates through three coordinated pillars designed to ensure rigorous, accessible, and impactful civic data.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="pillar-name">Research Pillar</div>
+        <div class="pillar-desc">A dedicated team of researchers collects all data points disseminated through the organisation's media platforms, ensuring accuracy at the source. Every claim is traced to a primary government or institutional record before publication.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="pillar-name">Media Pillar</div>
+        <div class="pillar-desc">Primarily involved in media platforms — both social and traditional — to amplify data-backed narratives that reach every Kenyan citizen. From X threads to prime-time features, we meet audiences where they are.</div>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M17 20H5a2 2 0 01-2-2V8l7-5 7 5v10a2 2 0 01-2 2z" stroke="currentColor" stroke-width="1.5"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <div class="pillar-name">Outreach Pillar</div>
+        <div class="pillar-desc">Engaged in direct outreach at universities, markets, and civic spaces to bring data literacy to every Kenyan community. Our campus referees are trained to identify misinformation and share verified data with peers.</div>
+      </div>
+    </div>
+
+    <!-- How they interlock -->
+    <div style="margin-top:48px;background:var(--bg2);border:1px solid rgba(30,144,255,.1);border-radius:16px;padding:36px 32px">
+      <div class="sec-label" style="margin-bottom:8px">// How the pillars work together</div>
+      <p style="font-size:14px;color:var(--txt2);line-height:1.8;max-width:720px;font-weight:300">The Research Pillar feeds verified data to the Media Pillar, which packages it for maximum public reach. The Outreach Pillar takes that same content directly into communities — creating a closed loop where <strong style="color:var(--txt);font-weight:500">accurate data flows from source to citizen</strong> with no gap for misinformation to fill.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: ABOUT ── -->
+<div class="page" id="page-about">
+  <div class="sec">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="sec-label">// About KuwaRef</div>
+        <h2 class="sec-title">Truth Powered<br>by <em>Data</em></h2>
+        <p>KuwaRef is a youth-centric campaign organised and managed by <strong>Data Determinics</strong> — a youth-focused organisation dedicated to enabling the citizenry to make informed, data-backed decisions.</p>
+        <p>Whether electoral or civil, every decision supported through our platform is evidence-based. We believe that <strong>data literacy is civic power</strong>, and that every young Kenyan deserves access to verified, unbiased information.</p>
+        <p>We have worked with more than <strong>28,950 youths</strong> across more than <strong>5 universities</strong> in the Republic of Kenya — and we are just getting started.</p>
+        <div class="objectives-list">
+          <div class="obj-item"><span class="obj-num">01</span><span class="obj-text">Provide accurate and up-to-date development data to the citizenry — especially youth and other vulnerable groups.</span></div>
+          <div class="obj-item"><span class="obj-num">02</span><span class="obj-text">Enhance development-conscious decision-making during elections based on factual, independently verified data.</span></div>
+          <div class="obj-item"><span class="obj-num">03</span><span class="obj-text">Encourage effective public participation to strengthen Kenya's democratic space.</span></div>
+        </div>
+        <div class="about-quote" style="margin-top:28px">
+          <p>"We don't just report the news — we verify it, source it, and hand citizens the receipts."</p>
+          <span>— Founding Team, Data Determinics</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-metrics">
+          <div class="am"><div class="am-num">28,950+</div><div class="am-label">Youths Engaged</div></div>
+          <div class="am"><div class="am-num">5+</div><div class="am-label">Universities</div></div>
+          <div class="am"><div class="am-num">1,847</div><div class="am-label">Claims Checked</div></div>
+          <div class="am"><div class="am-num">100%</div><div class="am-label">Data Backed</div></div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid rgba(30,144,255,.1);border-radius:14px;padding:28px;margin-top:4px">
+          <div class="sec-label" style="margin-bottom:10px">// Our data sources</div>
+          <p style="font-size:13.5px;color:var(--txt2);line-height:1.75;font-weight:300">We cross-reference claims against official records from <strong style="color:var(--txt)">KNBS</strong>, <strong style="color:var(--txt)">KeNHA</strong>, <strong style="color:var(--txt)">EPRA</strong>, <strong style="color:var(--txt)">CBK</strong>, Ministry reports, parliamentary records, and peer-reviewed research. No claim is rated without a primary citation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: METHODOLOGY ── -->
+<div class="page" id="page-methodology">
+  <div class="sec">
+    <div class="sec-label">// How It Works</div>
+    <h2 class="sec-title">The Referee <em>Process</em></h2>
+    <p class="sec-desc">Our four-step methodology ensures every claim is verified with evidence, transparency, and community accountability.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num-badge">01</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="step-title">Claim Submitted</div>
+        <div class="step-desc">Editors collect public statements from politicians, rallies, social media, and mainstream news. Each claim is tagged by topic, speaker, and date.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">02</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="step-title">Evidence Attached</div>
+        <div class="step-desc">Real data from KNBS, EPRA, Ministry reports, and parliamentary records is linked. Everything is transparent — no hidden sources.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">03</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <div class="step-title">You Give Your Verdict</div>
+        <div class="step-desc">Citizens vote — Red card (false), Green tick (true), or Not sure. Your voice counts. Every registered referee gets an equal say.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num-badge">04</div>
+        <div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-title">Final Ruling Published</div>
+        <div class="step-desc">Verified editors issue the official verdict with full reasoning and sources — displayed permanently for all Kenyans to see and share.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div style="background:var(--bg2);border:1px solid rgba(46,204,94,.15);border-radius:14px;padding:26px 24px">
+        <div style="font-family:var(--fm);font-size:9.5px;color:var(--verified);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">✅ Verified True</div>
+        <p style="font-size:13.5px;color:var(--txt2);line-height:1.7;font-weight:300">The claim is supported by official data. Community agreement is strong and primary sources are cited in full.</p>
+      </div>
+      <div style="background:var(--bg2);border:1px solid rgba(232,64,64,.15);border-radius:14px;padding:26px 24px">
+        <div style="font-family:var(--fm);font-size:9.5px;color:var(--debunked);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">🟥 Debunked</div>
+        <p style="font-size:13.5px;color:var(--txt2);line-height:1.7;font-weight:300">The claim contradicts official government records or peer-reviewed data. The correct figures are published alongside the ruling.</p>
+      </div>
+      <div style="background:var(--bg2);border:1px solid rgba(240,160,48,.15);border-radius:14px;padding:26px 24px">
+        <div style="font-family:var(--fm);font-size:9.5px;color:var(--review);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">🟡 Under Review</div>
+        <p style="font-size:13.5px;color:var(--txt2);line-height:1.7;font-weight:300">Evidence is incomplete or conflicting. Our research team is actively seeking primary sources before a final verdict is issued.</p>
+      </div>
+      <div style="background:var(--bg2);border:1px solid rgba(30,144,255,.15);border-radius:14px;padding:26px 24px">
+        <div style="font-family:var(--fm);font-size:9.5px;color:var(--sky);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px">📂 Editorial Standard</div>
+        <p style="font-size:13.5px;color:var(--txt2);line-height:1.7;font-weight:300">Every ruling is reviewed by at least two senior editors. No verdict is published based on citizen votes alone — data always leads.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: MEDIA ── -->
+<div class="page" id="page-media">
+  <div class="sec">
+    <div class="sec-label">// Media Highlights</div>
+    <h2 class="sec-title">KuwaRef in the <em>Spotlight</em></h2>
+    <p class="sec-desc">Coverage, reports, and community stories from across Kenya's civic media landscape.</p>
+
+    <div class="media-grid">
+        
+   <div class="media-card" onclick="openMediaModal('kuwareflaunch')">
+  <div class="media-thumb" style="background:linear-gradient(135deg,#0a1830,#123060)">
+    <span style="font-size:44px;position:relative;z-index:1">🎬</span>
+    <div class="media-tag-badge" style="background:var(--gold);color:#000">Video</div>
+    <div class="media-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+  </div>
+  <div class="media-body">
+    <div class="media-type">🎬 KuwaRef · Official Launch</div>
+    <div class="media-title">Watch: The KuwaRef Launch — Kenya's Referee Nation Begins</div>
+    <div class="media-meta-row">
+      <div class="media-outlet"><div class="media-dot" style="background:var(--sky)"></div>KuwaRef</div>
+      <span>2026</span>
+    </div>
+  </div>
+</div>
+
+      <div class="media-card" onclick="openMediaModal('nationMedia')">
+        <div class="media-thumb" style="background:linear-gradient(135deg,#0a1e12,#0d2e18)">
+          <span style="font-size:44px;position:relative;z-index:1">📰</span>
+          <div class="media-tag-badge" style="background:var(--verified);color:#000">Print</div>
+        </div>
+        <div class="media-body">
+          <div class="media-type">📰 Daily Nation</div>
+          <div class="media-title">Data Determinics: The startup holding politicians to account with numbers</div>
+          <div class="media-meta-row">
+            <div class="media-outlet"><div class="media-dot" style="background:var(--sky)"></div>Daily Nation</div>
+            <span>Apr 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaModal('citizenTv')">
+        <div class="media-thumb" style="background:linear-gradient(135deg,#1a0a05,#2e1208)">
+          <span style="font-size:44px;position:relative;z-index:1">📡</span>
+          <div class="media-tag-badge" style="background:var(--sky);color:#fff">TV</div>
+          <div class="media-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="media-body">
+          <div class="media-type">🔴 Citizen TV · Daybreak</div>
+          <div class="media-title">Fact or Fiction? Young Kenyans are now the referees of political truth</div>
+          <div class="media-meta-row">
+            <div class="media-outlet"><div class="media-dot" style="background:#f57c00"></div>Citizen TV</div>
+            <span>Mar 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaModal('theStandard')">
+        <div class="media-thumb" style="background:linear-gradient(135deg,#0d0a1e,#18123a)">
+          <span style="font-size:44px;position:relative;z-index:1">✍️</span>
+          <div class="media-tag-badge" style="background:var(--gold);color:#000">Column</div>
+        </div>
+        <div class="media-body">
+          <div class="media-type">📝 The Standard · Opinion</div>
+          <div class="media-title">Why every Kenyan should be a referee before they vote</div>
+          <div class="media-meta-row">
+            <div class="media-outlet"><div class="media-dot" style="background:#9c27b0"></div>The Standard</div>
+            <span>Feb 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-card" onclick="openMediaModal('kbc')">
+        <div class="media-thumb" style="background:linear-gradient(135deg,#001a0d,#003318)">
+          <span style="font-size:44px;position:relative;z-index:1">🎙️</span>
+          <div class="media-tag-badge" style="background:var(--green);color:#fff">Radio</div>
+          <div class="media-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="media-body">
+          <div class="media-type">🎙️ KBC Radio · Breakfast Show</div>
+          <div class="media-title">KuwaRef co-founders on building Kenya's first citizen fact-check platform</div>
+          <div class="media-meta-row">
+            <div class="media-outlet"><div class="media-dot" style="background:var(--green)"></div>KBC Radio</div>
+            <span>Jan 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-stats-bar">
+      <div class="ms-item"><div class="ms-num">14+</div><div class="ms-label">Media Features</div></div>
+      <div class="ms-item"><div class="ms-num">6</div><div class="ms-label">TV Appearances</div></div>
+      <div class="ms-item"><div class="ms-num">4M+</div><div class="ms-label">Estimated Reach</div></div>
+      <div class="ms-item"><div class="ms-num">3</div><div class="ms-label">Major Newspapers</div></div>
+      <div class="ms-item"><div class="ms-num">8</div><div class="ms-label">Radio Interviews</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: CONTACT ── -->
+<div class="page" id="page-contact">
+  <div class="sec">
+    <div class="sec-label">// Get In Touch</div>
+    <h2 class="sec-title">Contact <em>Us</em></h2>
+    <p class="sec-desc">Partner with us, report a claim, or just say hello. We're a team of Kenyans building for Kenya.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Data Determinics</h3>
+        <p style="font-size:14px;color:var(--txt2);line-height:1.8;font-weight:300;margin-bottom:24px">We're based in Nairobi, Kenya, with campus chapters across the country. Reach us for media enquiries, partnership opportunities, or claim submissions.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div><div class="contact-item-label">Email</div><div class="contact-item-val">hello@kuwaref.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div><div class="contact-item-label">Location</div><div class="contact-item-val">Nairobi, Kenya</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+          <div><div class="contact-item-label">Social</div><div class="contact-item-val">@DataDeterminics</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.32h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.1a16 16 0 006.29 6.29l1.05-1.16a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.03z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div><div class="contact-item-label">Phone</div><div class="contact-item-val">+254 700 000 000</div></div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <div class="contact-form-title">Send a Message</div>
+        <div class="contact-form-sub">We respond within 24 hours on business days.</div>
+        <div id="contact-form-success" class="form-success">✅ Message sent! We'll get back to you soon.</div>
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" id="cf-name" type="text" placeholder="Full name">
+          <div class="form-error" id="err-cf-name">Please enter your name.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="cf-email" type="email" placeholder="your@email.com">
+          <div class="form-error" id="err-cf-email">Please enter a valid email.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="cf-subject">
+            <option value="">— Choose a subject —</option>
+            <option>Media Enquiry</option>
+            <option>Partnership Opportunity</option>
+            <option>Submit a Claim</option>
+            <option>Campus Outreach</option>
+            <option>General Enquiry</option>
+          </select>
+          <div class="form-error" id="err-cf-subject">Please select a subject.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="cf-message" placeholder="Tell us more…"></textarea>
+          <div class="form-error" id="err-cf-message">Please enter a message.</div>
+        </div>
+        <button class="form-submit" id="cf-btn" onclick="submitContact()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard">
+  <nav class="dash-nav">
+    <div class="logo" onclick="showDash(false)" style="cursor:pointer">
+     <div class="logo-orb" style="animation:none;width:34px;height:34px;font-size:12px">
+  <img src=".images/kuwareflogo.png" alt="KuwaRef logo">
+</div>
+      <div>
+        <div class="logo-mark" style="font-size:17px">KUWA<span>REF</span></div>
+        <div class="logo-sub">REFEREE DASHBOARD</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="dash-user">
+        <div class="dash-avatar" id="dash-avatar">?</div>
+        <div>
+          <div class="dash-name" id="dash-name">—</div>
+          <div class="dash-role">Verified Referee</div>
+        </div>
+      </div>
+      <button class="dash-logout" onclick="logout()">Sign Out</button>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+</button>
+  </nav>
+
+  <div class="dash-main">
+    <div class="dash-welcome">
+      <h2>Welcome back, <em id="dash-first">Referee</em>.</h2>
+      <p>Review the latest claims and cast your verdict. Your votes help Kenya separate fact from fiction.</p>
+    </div>
+    <div class="dash-stats">
+      <div class="ds-card"><div class="ds-num" style="color:var(--sky)">1,847</div><div class="ds-label">Total Claims</div></div>
+      <div class="ds-card"><div class="ds-num" style="color:var(--verified)" id="ds-voted">0</div><div class="ds-label">Your Votes</div></div>
+      <div class="ds-card"><div class="ds-num" style="color:var(--gold)" id="ds-pending">10</div><div class="ds-label">Awaiting Vote</div></div>
+      <div class="ds-card"><div class="ds-num" style="color:var(--debunked)">389</div><div class="ds-label">Debunked Total</div></div>
+    </div>
+
+    <div class="dash-sec-title">Active Claims — <em>Cast Your Verdict</em></div>
+    <div class="pills" style="margin-bottom:22px" id="dash-pill-row">
+      <div class="pill active" data-df="all">All</div>
+      <div class="pill" data-df="Infrastructure">Infrastructure</div>
+      <div class="pill" data-df="Economic">Economy</div>
+      <div class="pill" data-df="Health">Health</div>
+      <div class="pill" data-df="Education">Education</div>
+      <div class="pill" data-df="Security">Security</div>
+    </div>
+    <div class="dash-claims-list" id="dash-claims"></div>
+  </div>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div class="modal-overlay" id="auth-modal" onclick="overlayClose(event,'auth-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    <div class="modal-logo-mark">
+  <img src="kuwareflogo.png" alt="KuwaRef logo" style="height:24px;vertical-align:middle">
+  &nbsp;<span>KUWA<span>REF</span></span>
+</div>
+
+    <!-- REGISTER -->
+    <div id="p-register">
+      <div class="modal-title">Become a Referee</div>
+      <div class="modal-sub">Join Kenya's civic fact-checking movement. Free forever.</div>
+      <div id="reg-ok" class="form-success">✅ Registration successful! Welcome to the Referee Nation.</div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="r-name" type="text" placeholder="e.g. Wanjiru Kamau">
+        <div class="form-error" id="e-r-name">Enter your full name (first and last).</div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">National ID</label>
+          <input class="form-input" id="r-id" type="text" placeholder="e.g. 29485671" maxlength="8">
+          <div class="form-error" id="e-r-id">Must be 7–8 digits.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" id="r-phone" type="tel" placeholder="e.g. 0712 345 678">
+          <div class="form-error" id="e-r-phone">Enter a valid Kenyan number.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">County</label>
+        <select class="form-select" id="r-county">
+          <option value="">— Select your county —</option>
+          <option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option>
+          <option>Elgeyo-Marakwet</option><option>Embu</option><option>Garissa</option><option>Homa Bay</option>
+          <option>Isiolo</option><option>Kajiado</option><option>Kakamega</option><option>Kericho</option>
+          <option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option><option>Kisii</option>
+          <option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option>
+          <option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option>
+          <option>Marsabit</option><option>Meru</option><option>Migori</option><option>Mombasa</option>
+          <option>Murang'a</option><option>Nairobi</option><option>Nakuru</option><option>Nandi</option>
+          <option>Narok</option><option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option>
+          <option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option>
+          <option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option>
+          <option>Vihiga</option><option>Wajir</option><option>West Pokot</option>
+        </select>
+        <div class="form-error" id="e-r-county">Please select your county.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="r-pass" type="password" placeholder="Min. 6 characters">
+        <div class="form-error" id="e-r-pass">At least 6 characters required.</div>
+      </div>
+      <button class="form-submit" id="reg-btn" onclick="doRegister()">Create My Referee Account</button>
+      <div class="form-switch">Already registered? <a onclick="swPanel('login')">Log in here →</a></div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="p-login" style="display:none">
+      <div class="modal-title">Referee Login</div>
+      <div class="modal-sub">Welcome back. Your verdicts matter.</div>
+      <div id="login-ok" class="form-success">✅ Logged in! Opening your dashboard…</div>
+      <div class="form-group">
+        <label class="form-label">National ID Number</label>
+        <input class="form-input" id="l-id" type="text" placeholder="Your registered ID number">
+        <div class="form-error" id="e-l-id">Please enter your ID number.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" id="l-pass" type="password" placeholder="Your password">
+        <div class="form-error" id="e-l-pass">Please enter your password.</div>
+      </div>
+      <div class="form-error" id="e-l-creds" style="margin-bottom:8px;font-size:12px">Incorrect ID or password.</div>
+      <button class="form-submit" id="login-btn" onclick="doLogin()">Sign In</button>
+      <div class="form-switch">New here? <a onclick="swPanel('register')">Register for free →</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MEDIA MODAL ══ -->
+<div class="modal-overlay media-modal" id="media-modal" onclick="overlayClose(event,'media-modal')">
+  <div class="modal" style="max-width:660px;padding:0;overflow:hidden">
+    <button class="modal-close" style="z-index:10;top:10px;right:10px" onclick="closeModal('media-modal')">✕</button>
+    <div class="media-modal-video" id="mm-visual">📺</div>
+    <div class="media-modal-body">
+      <div class="media-type" id="mm-type"></div>
+      <div class="media-modal-title" id="mm-title"></div>
+      <div class="media-modal-desc" id="mm-desc"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="cta-ghost" style="font-size:12px;padding:8px 18px" onclick="closeModal('media-modal')">Close</button>
+        <button class="cta-main"  style="font-size:12px;padding:9px 18px" onclick="showToast('Full story available at the media outlet\'s website.','info')">View Full Story →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
